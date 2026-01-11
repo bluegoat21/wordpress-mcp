@@ -98,7 +98,7 @@ class McpPostsTools {
 		new RegisterMcpTool(
 			array(
 				'name'        => 'wp_get_post_id_by_slug',
-				'description' => 'Get WordPress post ID by slug. Use this when you need to find a post by its URL slug (e.g., "minoxidil-hair" from https://example.com/blog/minoxidil-hair/). Returns the post ID which can then be used with wp_get_post. Works with subdirectory WordPress installations.',
+				'description' => 'Get WordPress post ID by slug. Use this when you need to find a post by its URL slug (e.g., "post1234" from https://example.com/blog/post1234/). Returns the post ID which can then be used with wp_get_post. Works with subdirectory WordPress installations.',
 				'type'        => 'read',
 				'rest_alias'  => array(
 					'route'  => '/mcp/v1/get-post-id-by-slug',
