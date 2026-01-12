@@ -137,7 +137,7 @@ class McpRestApiCrud {
 	public function handle_tool_run_request( array $data ): array {
 		$route  = $data['route'];
 		$method = $data['method'];
-		$data   = $data['data'];
+		$params = isset( $data['data'] ) ? $data['data'] : array();
 
 		// Get settings to check if operations are enabled.
 		$settings = get_option( 'wordpress_mcp_settings', array() );
@@ -172,7 +172,15 @@ class McpRestApiCrud {
 		}
 
 		$rest_request = new WP_REST_Request( $method, $route );
-		$rest_request->set_body_params( $data );
+		
+		// GETリクエストの場合はクエリパラメータにセット
+		if ( $method === 'GET' ) {
+			$rest_request->set_query_params( $params );
+		} else {
+			// POST/PATCH/DELETEの場合はボディパラメータにセット
+			$rest_request->set_body_params( $params );
+		}
+		
 		$response = rest_do_request( $rest_request );
 		return $response->get_data();
 	}
