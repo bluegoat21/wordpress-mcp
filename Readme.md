@@ -4,6 +4,35 @@
 
 A comprehensive WordPress plugin that implements the [Model Context Protocol (MCP)](https://modelcontextprotocol.io) to expose WordPress functionality through standardized interfaces. This plugin enables AI models and applications to interact with WordPress sites securely using multiple transport protocols and enterprise-grade authentication.
 
+---
+
+## 🔱 About This Fork / このフォークについて
+
+> **This is a modified version (fork) of [Automattic/wordpress-mcp](https://github.com/Automattic/wordpress-mcp).**
+> これは [Automattic/wordpress-mcp](https://github.com/Automattic/wordpress-mcp) の改変版（フォーク）です。
+
+-   **Original / 原作**: [Automattic/wordpress-mcp](https://github.com/Automattic/wordpress-mcp) — Copyright © Automattic AI, Ovidiu Galatan and contributors
+-   **Base version / ベースバージョン**: v0.2.5
+-   **License / ライセンス**: GPL-2.0-or-later (same as the original / 原作と同じ)
+
+This fork is distributed under the GNU General Public License v2.0 or later, in accordance with the license of the original work. See the [LICENSE](LICENSE) file for the full text.
+本フォークは原作のライセンスに従い、GNU General Public License v2.0 以降の条件で配布されます。全文は [LICENSE](LICENSE) を参照してください。
+
+### Modifications in this fork / 本フォークでの変更点
+
+The following changes were made on top of the original v0.2.5 / 原作 v0.2.5 に対して以下を変更しています:
+
+| # | File | Change / 変更内容 |
+|---|------|-------------------|
+| 1 | `includes/Tools/McpPostsTools.php` | Added a `wp_get_post_id_by_slug` tool that resolves a post ID from its slug, so post lookup works correctly on **WordPress installations in a subdirectory**. / スラッグから投稿IDを解決する `wp_get_post_id_by_slug` ツールを追加し、**サブディレクトリにインストールされたWordPress**でも投稿取得が正しく動くよう修正。 |
+| 2 | `includes/Tools/McpRestApiCrud.php` | For `GET` requests, parameters are now passed as query parameters instead of the request body. / `GET` リクエストのパラメータをボディではなくクエリパラメータで渡すよう修正。 |
+| 3 | `includes/Core/McpStdioTransport.php`, `includes/Core/McpTransportBase.php` | Reworked `check_permission()` to run the `wpmcp_authenticate_request` filter (JWT / OAuth support) and removed PHP 8.0+ union return types for broader PHP version compatibility. / `check_permission()` を認証フィルター対応に変更し、PHP 8.0+ 専用の union 戻り値型を除去して互換性を向上。 |
+
+> **Note / 注記**: This fork is **not affiliated with or endorsed by Automattic**. "WordPress" and "Automattic" are trademarks of their respective owners.
+> 本フォークは **Automattic 社とは無関係であり、公式の承認を受けたものではありません**。「WordPress」「Automattic」は各権利者の商標です。
+
+---
+
 ## ✨ Features
 
 -   🔄 **Dual Transport Protocols**: STDIO and HTTP-based (Streamable) transports
